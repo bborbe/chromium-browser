@@ -10,7 +10,7 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
-- fix: drop the hardcoded `--user-agent` from `run.sh`. It claimed `Chrome/131.0.0.0` while the image ships Google Chrome stable (150.0.7871.128 at the time of the change), and Cloudflare Turnstile fingerprints that UA/engine mismatch — the forexfactory scrape had been failing every 4-hourly run with `wait for cloudflare failed` since 2026-12-03. Chrome now sends its own native UA, which always matches the engine it is built from
+- fix: derive the `--user-agent` in `run.sh` from the installed Chrome binary instead of hardcoding `Chrome/131.0.0.0`. The image ships Google Chrome stable (150.0.7871.128 at the time of the change), so the UA claimed a major the engine did not have — a mismatch Cloudflare Turnstile fingerprints; every 4-hourly forexfactory scrape had failed with `wait for cloudflare failed` since 2026-12-03. The flag cannot simply be dropped: headless Chrome's native UA is `HeadlessChrome/<major>`, itself a bot signal, so `run.sh` reads `google-chrome --version` at start and pins a UA matching the installed major
 
 ## v0.3.0
 
