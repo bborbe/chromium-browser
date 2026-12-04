@@ -8,6 +8,10 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 * MINOR version when you add functionality in a backwards-compatible manner, and
 * PATCH version when you make backwards-compatible bug fixes.
 
+## Unreleased
+
+- fix: derive the `--user-agent` in `run.sh` from the installed Chrome binary instead of hardcoding `Chrome/131.0.0.0`. The image ships Google Chrome stable (150.0.7871.128 at the time of the change), so the UA claimed a major the engine did not have — a mismatch Cloudflare Turnstile fingerprints; every 4-hourly forexfactory scrape had failed with `wait for cloudflare failed` since 2026-12-03. The flag cannot simply be dropped: headless Chrome's native UA is `HeadlessChrome/<major>`, itself a bot signal, so `run.sh` reads `google-chrome --version` at start and pins a UA matching the installed major
+
 ## v0.3.0
 
 - feat: `make build` resolves `BUILD_TARGET` from a bounded sun probe - sun when reachable, local docker as the fallback. An explicit `BUILD_TARGET` always wins, and the decision prints at parse time so it is visible under `make -n`
