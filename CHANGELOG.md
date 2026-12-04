@@ -8,6 +8,10 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 * MINOR version when you add functionality in a backwards-compatible manner, and
 * PATCH version when you make backwards-compatible bug fixes.
 
+## Unreleased
+
+- fix: drop the hardcoded `--user-agent` from `run.sh`. It claimed `Chrome/131.0.0.0` while the image ships Google Chrome stable (150.0.7871.128 at the time of the change), and Cloudflare Turnstile fingerprints that UA/engine mismatch — the forexfactory scrape had been failing every 4-hourly run with `wait for cloudflare failed` since 2026-12-03. Chrome now sends its own native UA, which always matches the engine it is built from
+
 ## v0.3.0
 
 - feat: `make build` resolves `BUILD_TARGET` from a bounded sun probe - sun when reachable, local docker as the fallback. An explicit `BUILD_TARGET` always wins, and the decision prints at parse time so it is visible under `make -n`
